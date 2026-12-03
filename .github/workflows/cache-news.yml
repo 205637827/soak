@@ -1,0 +1,48 @@
+name: Cache daily news image
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch news image
+        run: |
+          mkdir -p public/images/news
+          ok=0
+          for url in \
+            "https://60s.viki.moe/v2/60s?encoding=image-proxy" \
+            "https://v2.alapi.cn/api/zaobao?token=cGHImtEEN3xNWPgr&format=image"; do
+            echo "trying $url"
+            code=$(curl -sL --max-time 30 -o /tmp/news.img -w '%{http_code}' "$url")
+            ctype=$(file --mime-type -b /tmp/news.img 2>/dev/null || echo unknown)
+            echo "  http=$code type=$ctype"
+            if [ "$code" = "200" ] && echo "$ctype" | grep -q '^image/'; then
+              cp /tmp/news.img public/images/news/daily.png
+              echo "OK: saved from $url"
+              ok=1
+              break
+            fi
+          done
+          if [ "$ok" = "0" ]; then
+            echo "::warning::Both sources failed; keeping previous cached image"
+          fi
+      - name: Commit cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f public/images/news/daily.png
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore(news): refresh cached daily news image"
+            git pull --rebase origin main
+            git push origin main
+          fi
