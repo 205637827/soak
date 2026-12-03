@@ -10,17 +10,17 @@ export const rewardConfig: RewardConfig = {
     {
       type: "微信",
       icon: "/images/rewards/wechat.svg",
-      url: "https://blog.zwying.com/usr/uploads/sina/63adb5ebda126.jpg"
+      url: "/images/rewards/wechat-qr.png"
     },
     {
       type: "支付宝",
       icon: "/images/rewards/alipay.svg",
-      url: "https://blog.zwying.com/usr/uploads/sina/63adb5ebd2df1.jpg"
+      url: "/images/rewards/alipay-qr.png"
     },
     {
       type: "QQ",
       icon: "/images/rewards/QQ.svg",
-      url: "https://blog.zwying.com/usr/uploads/sina/63adb5ebe2ac9.jpg"
+      url: "/images/rewards/qq-qr.png"
     }
   ]
 };
