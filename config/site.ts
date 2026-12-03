@@ -2,15 +2,15 @@ import type { SiteConfig } from '@/utils/types';
 
 export const siteConfig: SiteConfig = {
   url: "https://abc.com",
-  title: "赵阿卷",
+  title: "大鱼",
   subtitle: "多年沉淀带来的惊喜",
   description: "花有重开日，人无再少年",
   lang: "zh_CN",
   favicon: "/favicon.ico",
   since: "2020-02-18",
   author: {
-    username: "赵阿卷",
-    email: "zwying0814@gamil.com",
+    username: "大鱼",
+    email: "205637827@qq.com",
     bio: "花有重开日，人无再少年",
     avatar: "/images/avatar.svg"
   },
