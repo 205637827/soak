@@ -1,7 +1,7 @@
 import type { SiteConfig } from '@/utils/types';
 
 export const siteConfig: SiteConfig = {
-  url: "https://abc.com",
+  url: "https://blog.qsuu.cn",
   title: "大鱼",
   subtitle: "多年沉淀带来的惊喜",
   description: "花有重开日，人无再少年",
