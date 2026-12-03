@@ -17,9 +17,11 @@ jobs:
         run: |
           mkdir -p public/images/news
           ok=0
+          date=$(date -u +%F)
           for url in \
-            "https://60s.viki.moe/v2/60s?encoding=image-proxy" \
-            "https://v2.alapi.cn/api/zaobao?token=cGHImtEEN3xNWPgr&format=image"; do
+            "https://60s-static.viki.moe/images/${date}.png" \
+            "https://cdn.jsdmirror.com/gh/vikiboss/60s-static-host@main/static/images/${date}.png" \
+            "https://60s.viki.moe/v2/60s?encoding=image-proxy"; do
             echo "trying $url"
             code=$(curl -sL --max-time 30 -o /tmp/news.img -w '%{http_code}' "$url")
             ctype=$(file --mime-type -b /tmp/news.img 2>/dev/null || echo unknown)
@@ -31,14 +33,17 @@ jobs:
               break
             fi
           done
+          echo "fetched=$ok" >> "$GITHUB_OUTPUT"
           if [ "$ok" = "0" ]; then
-            echo "::warning::Both sources failed; keeping previous cached image"
+            echo "::warning::All sources failed; keeping previous cached image"
           fi
       - name: Commit cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f public/images/news/daily.png
+          if [ -f public/images/news/daily.png ]; then
+            git add -f public/images/news/daily.png
+          fi
           if git diff --cached --quiet; then
             echo "no change"
           else
