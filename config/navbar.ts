@@ -39,10 +39,16 @@ export const navbarConfig: NavbarConfig = {
           url: "/category/computer"
         },
         {
-          name: "杂七杂八",
-          label: "杂七杂八",
-          slug: "misc",
-          url: "/category/misc"
+          name: "努力学习",
+          label: "努力学习",
+          slug: "study",
+          url: "/category/study"
+        },
+        {
+          name: "日常分享",
+          label: "日常分享",
+          slug: "daily",
+          url: "/category/daily"
         }
       ]
     },
