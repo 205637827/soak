@@ -1,9 +1,9 @@
 import type { HomeConfig } from "@/utils/types";
 
 export const homeConfig: HomeConfig = {
-  title: "Soak",
+  title: "大鱼",
   subtitle_mode: 'simple',
-  subtitle: "花有重开日，人无再少年",
+  subtitle: "大鹏一日同风起，扶摇直上九万里",
   top_image: '/images/covers/img-1.jpg',
   top_image_height: '30rem',
   article_list_style: 'card',
