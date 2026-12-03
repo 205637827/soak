@@ -1,0 +1,66 @@
+---
+import DefaultLayout from "@/layouts/DefaultLayout.astro";
+import Hero from "@/components/Hero/Hero.astro";
+import Sidebar from "@/components/Sidebar/Sidebar.astro";
+import { getEntry, render } from "astro:content";
+import { sidebarConfig } from "~/config/sidebar";
+import { homeConfig } from "~/config/home";
+
+const data = await getEntry("pages", "about/about");
+
+let Content = null;
+let pageData = null;
+
+if (data) {
+    const renderResult = await render(data);
+    Content = renderResult.Content;
+    pageData = data.data;
+} else {
+    pageData = {
+        title: "关于",
+        description: "关于本站",
+        created: new Date(),
+        draft: false,
+        comment: true,
+        toc: true,
+    };
+}
+---
+
+<DefaultLayout title={pageData.title} description={pageData.description}>
+    {
+        homeConfig.top_image && (
+            <Hero slot="hero" ctx={pageData} pageType="friends" />
+        )
+    }
+    <Fragment slot="main">
+        <div class="w-full flex gap-4 justify-center px-2 sm:px-6">
+            {
+                sidebarConfig.sidebar &&
+                    sidebarConfig.sidebar_position === "left" &&
+                    sidebarConfig.sidebar_view_on_article && <Sidebar />
+            }
+            <div class="flex-col flex items-center">
+                <div
+                    class="p-4 rounded-0 bg-base-100 sm:rounded-box sm:p-6 lg:w-220 w-full"
+                >
+                    <article class=`typography` data-about>
+                        {Content ? (
+                            <Content />
+                        ) : (
+                            <div class="text-center py-8">
+                                <h1 class="text-2xl font-bold mb-4">关于</h1>
+                                <p class="text-gray-600">关于页面暂未配置。</p>
+                            </div>
+                        )}
+                    </article>
+                </div>
+            </div>
+            {
+                sidebarConfig.sidebar &&
+                    sidebarConfig.sidebar_position === "right" &&
+                    sidebarConfig.sidebar_view_on_article && <Sidebar />
+            }
+        </div>
+    </Fragment>
+</DefaultLayout>
