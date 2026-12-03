@@ -6,7 +6,7 @@ export const homeConfig: HomeConfig = {
   subtitle: "大鹏一日同风起，扶摇直上九万里",
   top_image: '/images/covers/img-1.jpg',
   top_image_height: '30rem',
-  article_list_style: 'blur',
+  article_list_style: 'simple',
   article_list_page_size: 8,
   article_list_load_type: 'ajax'
 };
