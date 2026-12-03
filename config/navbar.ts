@@ -54,8 +54,8 @@ export const navbarConfig: NavbarConfig = {
     },
     // 其他页面配置：
     {
-      name: "朋友圈",
-      label: "朋友圈",
+      name: "朋友",
+      label: "朋友",
       slug: "friends",
       url: "/friends"
     },
