@@ -19,7 +19,7 @@ import { navbarConfig } from "~/config/navbar";
             </div>
 
             <div class="mb-4 p-4 rounded-box flex items-center">
-                <img src={sidebarConfig.mobile_profile_image} alt="头像" class="size-12"/>
+                <img src={sidebarConfig.mobile_profile_image} alt="头像" class="size-12 rounded-full object-cover"/>
                 <div class="ms-4">
                     <h1 class="text-lg font-bold font-serif">{sidebarConfig.mobile_profile_nickname}</h1>
                     <p class="mt-1 line-clamp-2">{sidebarConfig.mobile_profile_signature}</p>
@@ -34,14 +34,14 @@ import { navbarConfig } from "~/config/navbar";
                                     {category.children && category.children.length > 0 ? (
                                             <>
                                                 <details open>
-                                                    <summary>{category.name}</summary>
+                                                    <summary>{category.label || category.name}</summary>
                                                     <ul>
                                                         {renderItems(category.children)}
                                                     </ul>
                                                 </details>
                                             </>
                                     ) : (
-                                            <a href={category.url}>{category.name}</a>
+                                            <a href={category.url}>{category.label || category.name}</a>
                                     )}
                                 </li>
                         ));
