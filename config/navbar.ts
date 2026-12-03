@@ -60,6 +60,18 @@ export const navbarConfig: NavbarConfig = {
       url: "/friends"
     },
     {
+      name: "文章归档",
+      label: "文章归档",
+      slug: "archive",
+      url: "/archive"
+    },
+    {
+      name: "每日新闻",
+      label: "每日新闻",
+      slug: "news",
+      url: "/news"
+    },
+    {
       name: "关于",
       label: "关于",
       slug: "about",

@@ -1,0 +1,95 @@
+---
+import DefaultLayout from "@/layouts/DefaultLayout.astro";
+import Hero from "@/components/Hero/Hero.astro";
+import Sidebar from "@/components/Sidebar/Sidebar.astro";
+import { getSortedPosts } from "@/utils/tool";
+import type { CollectionEntry } from "astro:content";
+import { sidebarConfig } from "~/config/sidebar";
+import { homeConfig } from "~/config/home";
+
+const posts = await getSortedPosts();
+
+type PostEntry = CollectionEntry<"posts">;
+const groups: Record<number, Record<number, PostEntry[]>> = {};
+for (const post of posts) {
+    const date = new Date(post.data.created);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    if (!groups[year]) groups[year] = {};
+    if (!groups[year][month]) groups[year][month] = [];
+    groups[year][month].push(post);
+}
+
+const years = Object.keys(groups).map(Number).sort((a, b) => b - a);
+
+const pageData = {
+    title: "文章归档",
+    description: "按年份和月份浏览全部文章",
+    created: new Date(),
+    draft: false,
+    comment: true,
+    toc: true,
+};
+---
+
+<DefaultLayout title={pageData.title} description={pageData.description}>
+    {
+        homeConfig.top_image && (
+            <Hero slot="hero" ctx={pageData} pageType="friends" />
+        )
+    }
+    <Fragment slot="main">
+        <div class="w-full flex gap-4 justify-center px-2 sm:px-6">
+            {
+                sidebarConfig.sidebar &&
+                    sidebarConfig.sidebar_position === "left" &&
+                    sidebarConfig.sidebar_view_on_article && <Sidebar />
+            }
+            <div class="flex-col flex items-center">
+                <div
+                    class="p-4 rounded-0 bg-base-100 sm:rounded-box sm:p-6 lg:w-220 w-full"
+                >
+                    <article class="typography" data-archive>
+                        <h1 style="text-align:center">文章归档</h1>
+                        <p style="text-align:center">共 {posts.length} 篇文章</p>
+                        {
+                            years.map((year) => (
+                                <section>
+                                    <h2>{year} 年</h2>
+                                    {
+                                        Object.keys(groups[year])
+                                            .map(Number)
+                                            .sort((a, b) => b - a)
+                                            .map((month) => (
+                                                <div>
+                                                    <h3>{month} 月</h3>
+                                                    <ul>
+                                                        {groups[year][month].map((post) => (
+                                                            <li>
+                                                                <a href={`/posts/${post.id}`}>
+                                                                    {post.data.title}
+                                                                </a>
+                                                                <span class="text-xs text-base-content/50">
+                                                                    {" "}
+                                                                    · {new Date(post.data.created).toLocaleDateString("zh-CN")}
+                                                                </span>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            ))
+                                    }
+                                </section>
+                            ))
+                        }
+                    </article>
+                </div>
+            </div>
+            {
+                sidebarConfig.sidebar &&
+                    sidebarConfig.sidebar_position === "right" &&
+                    sidebarConfig.sidebar_view_on_article && <Sidebar />
+            }
+        </div>
+    </Fragment>
+</DefaultLayout>
