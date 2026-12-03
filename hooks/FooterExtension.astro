@@ -1,0 +1,37 @@
+---
+// 全站底部扩展：Waline 评论初始化（兼容 Pjax）+ Umami 访问统计
+import { siteConfig } from "~/config/site";
+const siteName = siteConfig.title;
+---
+
+<script is:inline defer src="https://xz.qsuu.cn/umami/script.js" data-website-id="f0d2ac60-3cfa-485c-9c58-1fb00699f5f1" data-domains="blog.qsuu.cn"></script>
+
+<script>
+    const WALINE_SERVER = "https://xz.qsuu.cn/waline";
+    let walineLoading = false;
+    const initWaline = async () => {
+        const el = document.getElementById("waline");
+        if (!el || el.dataset.ready || walineLoading) return;
+        walineLoading = true;
+        try {
+            const { init } = await import(
+                "https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.js"
+            );
+            const target = document.getElementById("waline");
+            if (target && !target.dataset.ready) {
+                target.dataset.ready = "1";
+                init({
+                    el: "#waline",
+                    serverURL: WALINE_SERVER,
+                    dark: "html[data-theme='dark']",
+                    pageview: false,
+                });
+            }
+        } catch {
+            /* 加载失败静默 */
+        }
+        walineLoading = false;
+    };
+    initWaline();
+    document.addEventListener("pjax:complete", initWaline);
+</script>
