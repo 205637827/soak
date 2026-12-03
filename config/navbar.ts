@@ -10,7 +10,7 @@ export const navbarConfig: NavbarConfig = {
       // slug为标识符，如果不指定url参数，那么将使用slug拼凑最终url结果
       slug: "default",
       // label为导航栏上显示的名称
-      label: "默认",
+      label: "首页",
       // url为分类的url，指定了url，那么将使用url，最好配置一下，这样和自定义url不会冲突
       // 文章分类url风格均为 /category/分类名称
       url: "/category/default"
@@ -22,8 +22,8 @@ export const navbarConfig: NavbarConfig = {
       slug: "information",
       children: [
         {
-          name: "计算机",
-          label: "📊计算机",
+          name: "一些教程",
+          label: "一些教程",
           slug: "computer",
           url: "/category/computer"
         }
