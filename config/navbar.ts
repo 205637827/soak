@@ -11,21 +11,38 @@ export const navbarConfig: NavbarConfig = {
       slug: "default",
       // label为导航栏上显示的名称
       label: "首页",
-      // url为分类的url，指定了url，那么将使用url，最好配置一下，这样和自定义url不会冲突
-      // 文章分类url风格均为 /category/分类名称
-      url: "/category/default"
+      // url指向站点根路径，点击导航栏首页回到首页
+      url: "/"
     },
     // 子分类配置方式：
     {
-      name: "日常文章",
-      label: "日常文章",
+      name: "全部文章",
+      label: "全部文章",
       slug: "information",
       children: [
+        {
+          name: "建站心得",
+          label: "建站心得",
+          slug: "build",
+          url: "/category/build"
+        },
+        {
+          name: "软件分享",
+          label: "软件分享",
+          slug: "software",
+          url: "/category/software"
+        },
         {
           name: "一些教程",
           label: "一些教程",
           slug: "computer",
           url: "/category/computer"
+        },
+        {
+          name: "杂七杂八",
+          label: "杂七杂八",
+          slug: "misc",
+          url: "/category/misc"
         }
       ]
     },
