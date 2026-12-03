@@ -14,6 +14,7 @@ const {post} = Astro.props;
                     tags={post.data.tags}
                     categories={post.data.categories}
                     count={word_count(post.body)}
+                    slug={post.id}
             />
         </div>
         <h2 class="card-title tracking-wider font-serif line-clamp-2 sm:line-clamp-1 text-lg sm:text-2xl">

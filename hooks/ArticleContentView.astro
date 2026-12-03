@@ -1,0 +1,59 @@
+---
+interface Props {
+    key?: string;
+}
+const slug = Astro.props.key || "";
+---
+
+<span
+    class="flex items-center sm:text-sm text-xs"
+    id="visit-counter"
+    data-article-slug={slug}
+>
+    <div
+        class="size-4 flex items-center justify-center mr-1.5 rounded-full text-white bg-blue-500"
+    >
+        <div class="transform scale-75">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="16"
+                height="16"
+                aria-hidden="true"
+            >
+                <path
+                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                ></path>
+            </svg>
+        </div>
+    </div>
+    <span id="visit-num"></span>
+</span>
+
+<script>
+    const VISIT_API = "https://xz.qsuu.cn/api";
+    const runVisitCounter = () => {
+        const el = document.getElementById("visit-counter");
+        if (!el || el.dataset.done) return;
+        const slug = el.getAttribute("data-article-slug") || "";
+        if (!slug) {
+            el.style.display = "none";
+            return;
+        }
+        el.dataset.done = "1";
+        fetch(`${VISIT_API}/visit?slug=${encodeURIComponent(slug)}`, {
+            method: "POST",
+        })
+            .then((r) => r.json())
+            .then((d) => {
+                const num = document.getElementById("visit-num");
+                if (num) num.textContent = `${d.views ?? 0} 阅读`;
+            })
+            .catch(() => {
+                el.style.display = "none";
+            });
+    };
+    runVisitCounter();
+    document.addEventListener("pjax:complete", runVisitCounter);
+</script>

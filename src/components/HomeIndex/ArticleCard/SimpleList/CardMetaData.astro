@@ -9,8 +9,9 @@ interface Props {
   tags: string[];
   categories: string[];
   count: WordCount;
+  slug: string;
 }
-const { created, categories, count } = Astro.props;
+const { created, categories, count, slug } = Astro.props;
 const categoriesText = categories.join(" / ");
 ---
 
@@ -40,5 +41,55 @@ const categoriesText = categories.join(" / ");
       </div>
       <span>{`${count.words}字`}</span>
     </div>
+    <div class="flex items-center sm:text-sm text-xs" data-visit-slug={slug}>
+      <div class="size-4 flex items-center justify-center me-1.5 rounded-full bg-blue-500 text-white">
+        <div class="transform scale-75">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"></path>
+          </svg>
+        </div>
+      </div>
+      <span class="visit-num"></span>
+    </div>
   </div>
 </div>
+
+<script>
+    const VISIT_API = "https://xz.qsuu.cn/api";
+    const scanVisitBadges = async () => {
+        const nums = Array.from(
+            document.querySelectorAll<HTMLElement>("[data-visit-slug] .visit-num")
+        ).filter((s) => !s.textContent);
+        if (!nums.length) return;
+        const slugs = Array.from(
+            new Set(
+                nums
+                    .map((s) => s.closest("[data-visit-slug]")?.getAttribute("data-visit-slug"))
+                    .filter((v): v is string => !!v)
+            )
+        );
+        if (!slugs.length) return;
+        try {
+            const d = await fetch(
+                `${VISIT_API}/visits?slugs=${encodeURIComponent(slugs.join(","))}`
+            ).then((r) => r.json());
+            nums.forEach((s) => {
+                const slug = s.closest("[data-visit-slug]")?.getAttribute("data-visit-slug");
+                if (slug && d[slug] !== undefined) s.textContent = `${d[slug]} 阅读`;
+            });
+        } catch {
+            /* 计数服务不可用时静默隐藏 */
+        }
+    };
+    let visitScanTimer: ReturnType<typeof setTimeout> | undefined;
+    const queueVisitScan = () => {
+        clearTimeout(visitScanTimer);
+        visitScanTimer = setTimeout(scanVisitBadges, 120);
+    };
+    queueVisitScan();
+    document.addEventListener("pjax:complete", queueVisitScan);
+    new MutationObserver(queueVisitScan).observe(document.body, {
+        childList: true,
+        subtree: true,
+    });
+</script>
