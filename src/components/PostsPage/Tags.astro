@@ -17,7 +17,7 @@ const colorClasses = [
 ]
 ---
 
-<div class="flex items-center gap-x-2 p-4 rounded-box bg-base-200/80">
+<div class="flex flex-wrap items-center gap-x-2 gap-y-2 p-4 rounded-box bg-base-200/80">
     {tags.map((tag, index) => (
             <div class={`badge badge-sm md:badge-md badge-soft ${colorClasses[index % colorClasses.length]}`}>
                 #&nbsp;{tag}
