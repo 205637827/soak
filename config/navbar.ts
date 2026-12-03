@@ -55,9 +55,15 @@ export const navbarConfig: NavbarConfig = {
     // 其他页面配置：
     {
       name: "朋友圈",
-      label: "朋友",
+      label: "朋友圈",
       slug: "friends",
       url: "/friends"
+    },
+    {
+      name: "关于",
+      label: "关于",
+      slug: "about",
+      url: "/about"
     }
   ]
 };
