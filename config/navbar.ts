@@ -17,8 +17,8 @@ export const navbarConfig: NavbarConfig = {
     },
     // 子分类配置方式：
     {
-      name: "电子信息",
-      label: "电子信息",
+      name: "日常文章",
+      label: "日常文章",
       slug: "information",
       children: [
         {
