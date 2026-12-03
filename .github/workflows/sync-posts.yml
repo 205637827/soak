@@ -1,0 +1,48 @@
+name: Sync posts from myblog
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sync-posts]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-posts
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout soak
+        uses: actions/checkout@v4
+
+      - name: Download posts from myblog
+        run: |
+          set -e
+          curl -fsSL https://codeload.github.com/205637827/myblog/tar.gz/refs/heads/main -o /tmp/myblog.tar.gz
+          rm -rf /tmp/myblog-src && mkdir -p /tmp/myblog-src
+          tar -xzf /tmp/myblog.tar.gz -C /tmp/myblog-src --strip-components=1
+          rm -rf content/posts
+          mkdir -p content/posts
+          if [ -d /tmp/myblog-src/content/posts ]; then
+            cp -a /tmp/myblog-src/content/posts/. content/posts/
+          fi
+          echo "synced files:"
+          find content/posts -type f | head -50
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A content/posts
+          if git diff --cached --quiet; then
+            echo "No article changes, skip commit"
+          else
+            git commit -m "sync: 从 myblog 同步文章 $(date -u +%Y-%m-%dT%H:%M)"
+            git push origin main
+          fi
