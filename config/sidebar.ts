@@ -9,7 +9,7 @@ export const sidebarConfig: SidebarConfig = {
   mobile_top_image: "/images/bg.jpg",
   mobile_top_image_height: "10rem",
   mobile_profile_nickname: "大鱼",
-  mobile_profile_image: "/images/avatar.svg",
+  mobile_profile_image: "/images/avatar.jpg",
   mobile_profile_signature: "永远热爱生活",
   recent_article_style: "simple"
 };

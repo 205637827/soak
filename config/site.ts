@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
     username: "大鱼",
     email: "205637827@qq.com",
     bio: "花有重开日，人无再少年",
-    avatar: "/images/avatar.svg"
+    avatar: "/images/avatar.jpg"
   },
   support_chart: true,
   icp_license: "鲁ICP备2022002038号-5", // ICP备案号，请替换为实际备案号
