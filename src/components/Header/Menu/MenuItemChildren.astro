@@ -22,7 +22,7 @@ const { category } = Astro.props;
         >
             <div
                 data-nav-item
-                class="bg-base-100 border-base-300 border min-w-fit shadow-lg rounded-box leading-normal"
+                class="bg-base-100 border-base-300 border w-max min-w-max shadow-lg rounded-box leading-normal whitespace-nowrap"
             >
                 {
                     category.children &&
@@ -32,7 +32,7 @@ const { category } = Astro.props;
                             ) : (
                                 <a
                                     href={item.url || `/${item.slug}`}
-                                    class="group/text transition hover:bg-base-content/10 flex items-center gap-2 w-full px-4 py-1.5 text-left first-of-type:rounded-t-box last-of-type:rounded-b-box"
+                                    class="group/text transition hover:bg-base-content/10 flex items-center gap-2 w-full px-4 py-1.5 text-left whitespace-nowrap first-of-type:rounded-t-box last-of-type:rounded-b-box"
                                 >
                                     <span class="transition group-hover/text:translate-x-2">
                                         {item.label || item.name}
