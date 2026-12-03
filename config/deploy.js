@@ -25,7 +25,7 @@
 /** @type {DeployConfig} */
 export const deployConfig = {
   // 目标 Git 仓库 URL（请替换为你的仓库地址）
-  repository: "https://github.com/example/my-blog.git",
+  repository: "https://github.com/205637827/myblog.git",
   
   // 部署分支
   branch: "main",
@@ -41,7 +41,7 @@ export const deployConfig = {
   
   // Git 用户信息（必需配置）
   git: {
-    name: "example",
-    email: "example@example.com"
+    name: "205637827",
+    email: "205637827@qq.com"
   }
 };
