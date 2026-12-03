@@ -120,6 +120,7 @@
 .typography[data-article] {
     a {
         @apply text-blue-600 hover:text-blue-400;
+        overflow-wrap: anywhere;
     }
 
     img {
@@ -127,6 +128,16 @@
         box-sizing: border-box;
         border: 0;
         vertical-align: middle;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    code {
+        overflow-wrap: anywhere;
     }
 }
 
