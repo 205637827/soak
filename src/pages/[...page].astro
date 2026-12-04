@@ -11,7 +11,9 @@ import { homeConfig } from "~/config/home";
 import { sidebarConfig } from "~/config/sidebar";
 export const getStaticPaths = (async ({paginate}: { paginate: any }) => {
     const allBlogPosts = await getSortedPosts();
-    return paginate(allBlogPosts, {pageSize: homeConfig.article_list_page_size});
+    const pinned = allBlogPosts.filter((p: any) => p.data.pinned);
+    const rest = allBlogPosts.filter((p: any) => !p.data.pinned);
+    return paginate([...pinned, ...rest], {pageSize: homeConfig.article_list_page_size});
 });
 interface Props {
     page: Page

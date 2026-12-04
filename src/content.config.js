@@ -16,7 +16,8 @@ const postsBaseCollection = defineCollection({
         description: z.string().optional().default(""),
         thumbnail: image().optional(),
         tags: z.array(z.string()).optional().default([]),
-        categories: z.array(z.string()).optional().default([])
+        categories: z.array(z.string()).optional().default([]),
+        pinned: z.boolean().optional().default(false)
     }),
 })
 
