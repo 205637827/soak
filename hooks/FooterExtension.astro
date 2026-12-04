@@ -1,5 +1,5 @@
 ---
-// 全站底部扩展：Umami 访问统计 + Waline 评论初始化（兼容 Pjax）
+// 全站底部扩展：Umami 访问统计 + Waline 评论初始化 + 每日新闻动态加载（兼容 Pjax）
 ---
 
 <script is:inline defer src="https://xz.qsuu.cn/umami/script.js" data-website-id="f0d2ac60-3cfa-485c-9c58-1fb00699f5f1" data-domains="blog.qsuu.cn"></script>
@@ -32,5 +32,39 @@
         };
         initWaline();
         document.addEventListener("pjax:complete", initWaline);
+
+        // 每日新闻：浏览器端按当天日期(UTC+8)动态加载 60s 静态图源，
+        // 预加载探测成功才换图，失败依次回退昨天/前天/本地缓存图（兼容 Pjax）
+        var refreshNews = function () {
+            var img = document.querySelector("article[data-news] img");
+            if (!img || img.dataset.newsDone) return;
+            img.dataset.newsDone = "1";
+            var fallback = img.getAttribute("src");
+            var bjDate = function (daysAgo) {
+                var d = new Date(Date.now() + 8 * 3600000 - daysAgo * 86400000);
+                return d.toISOString().slice(0, 10);
+            };
+            var sources = [];
+            for (var i = 0; i < 3; i++) {
+                sources.push("https://60s-static.viki.moe/images/" + bjDate(i) + ".png");
+                if (i < 2) {
+                    sources.push("https://cdn.jsdmirror.com/gh/vikiboss/60s-static-host@main/static/images/" + bjDate(i) + ".png");
+                }
+            }
+            var k = 0;
+            var probe = function () {
+                if (k >= sources.length) {
+                    img.src = fallback;
+                    return;
+                }
+                var p = new Image();
+                p.onload = function () { img.src = sources[k]; };
+                p.onerror = function () { k++; probe(); };
+                p.src = sources[k];
+            };
+            probe();
+        };
+        refreshNews();
+        document.addEventListener("pjax:complete", refreshNews);
     })();
 </script>
