@@ -180,11 +180,12 @@
             }
         });
 
-        /* 回到顶部（复用主题按钮） */
+        /* 回到顶部 */
         document.getElementById("gf-top").addEventListener("click", function () {
             panel.classList.remove("gf-open");
             var btt = document.getElementById("back-to-top");
-            if (btt) { btt.click(); }
+            var inner = btt && btt.querySelector("button");
+            if (inner) { inner.click(); }
             else window.scrollTo({ top: 0, behavior: "smooth" });
         });
     })();
