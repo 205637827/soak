@@ -1,5 +1,5 @@
 ---
-// 全站底部扩展：Umami 访问统计 + Waline 评论初始化 + Live2D 看板娘客服（兼容 Pjax）
+// 全站底部扩展：Umami 访问统计 + Waline 评论初始化 + 3D 小仓鼠客服（兼容 Pjax）
 ---
 
 <script is:inline defer src="https://xz.qsuu.cn/umami/script.js" data-website-id="f0d2ac60-3cfa-485c-9c58-1fb00699f5f1" data-domains="blog.qsuu.cn"></script>
@@ -35,7 +35,16 @@
     })();
 </script>
 
-<!-- Live2D 看板娘（桌面端）：stevenjoezhang/live2d-widget，点击小人弹出联系名片 -->
+<!-- 3D 小仓鼠客服（桌面端）：眼睛跟随鼠标 + 透视转向，点击弹出联系名片 -->
+<div id="gf-mascot" aria-hidden="false">
+    <div id="gf-3d">
+        <img src="/images/mascot-512.webp" alt="联系站长" width="512" height="512" decoding="async" loading="lazy">
+        <div class="gf-shadow"></div>
+        <div class="gf-eye" style="left:39.94%;top:39.94%"><div class="gf-pupil"></div><div class="gf-lid"></div></div>
+        <div class="gf-eye" style="left:61.72%;top:39.94%"><div class="gf-pupil"></div><div class="gf-lid"></div></div>
+    </div>
+</div>
+
 <div class="gf-panel" id="gf-panel" role="dialog" aria-label="联系站长">
     <div class="gf-panel-title">联系站长</div>
     <a class="gf-item" href="mailto:205637827@qq.com"><span>发邮件给我</span></a>
@@ -45,15 +54,39 @@
 </div>
 
 <style is:inline>
-    /* 看板娘搬到右下角，避免盖住回到顶部按钮 */
-    #waifu { left: auto !important; right: 0 !important; }
-    #waifu-toggle { left: auto !important; right: 0 !important; margin-left: 0 !important; margin-right: -100px !important; }
-    #waifu-toggle.waifu-toggle-active { margin-right: -50px !important; }
+    #gf-mascot { position: fixed; right: 16px; bottom: 88px; width: 140px; perspective: 420px; z-index: 9998; }
+    #gf-3d { position: relative; width: 100%; transform-style: preserve-3d; transition: transform .15s ease-out; will-change: transform; }
+    #gf-mascot img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 10px 26px rgba(120,80,40,.35); }
     #back-to-top { z-index: 9; }
 
-    /* 联系名片：纯文字、宽度自适应，位于小人左侧 */
+    .gf-shadow { position: absolute; left: 10%; right: 10%; bottom: -9px; height: 12px; border-radius: 50%;
+        background: radial-gradient(ellipse, rgba(90,55,25,.28) 0%, rgba(90,55,25,0) 70%); }
+
+    /* 自制眼睛：覆盖原瞳孔位置，眼白 + 可移动瞳孔 + 眨眼眼皮 */
+    .gf-eye { position: absolute; width: 12.1%; aspect-ratio: 1; border-radius: 50%;
+        background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff 58%, #f1e9e2 86%, rgba(241,233,226,.55) 96%, rgba(241,233,226,0) 100%);
+        box-shadow: inset 0 5px 9px rgba(146,100,66,.38), inset 0 -2px 5px rgba(255,255,255,.7);
+        transform: translate(-50%,-50%); }
+    .gf-pupil { position: absolute; left: 50%; top: 50%; width: 66%; aspect-ratio: 1; border-radius: 50%;
+        background: radial-gradient(circle at 50% 42%, #1c0e06 0%, #2e170b 42%, #4c2814 60%, #6e3d20 74%, #8f5a33 88%, #a06a3e 100%);
+        box-shadow: 0 0 0 1.5px rgba(90,50,25,.55), inset 0 -3px 6px rgba(0,0,0,.5);
+        transform: translate(-50%,-50%); transition: transform .1s ease-out; }
+    .gf-pupil::after { content: ""; position: absolute; left: 18%; top: 12%; width: 34%; height: 30%; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%); }
+    .gf-pupil::before { content: ""; position: absolute; right: 16%; bottom: 16%; width: 16%; height: 14%; border-radius: 50%;
+        background: rgba(255,255,255,.55); }
+    .gf-lid { position: absolute; inset: -6%; border-radius: 50%;
+        background: linear-gradient(180deg, #e8934a 0%, #f0a558 55%, #f5b26a 100%);
+        transform: scaleY(0); transform-origin: 50% 0%; z-index: 3; }
+    .gf-blinking .gf-lid { animation: gf-blink .22s ease-in-out; }
+    @keyframes gf-blink { 0% { transform: scaleY(0); } 45% { transform: scaleY(1.05); } 100% { transform: scaleY(0); } }
+
+    .gf-bob { animation: gf-bob 3.2s ease-in-out infinite; }
+    @keyframes gf-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    /* 联系名片：纯文字、宽度自适应，位于小仓鼠左侧 */
     .gf-panel {
-        position: fixed; right: 300px; bottom: 45px; z-index: 10001;
+        position: fixed; right: 168px; bottom: 48px; z-index: 10001;
         width: max-content; max-width: 220px;
         background: rgba(255,255,255,.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         border: 1px solid rgba(255,255,255,.6); border-radius: 16px;
@@ -74,56 +107,57 @@
     .gf-item:hover { background: rgba(99,102,241,.12); }
     html[data-theme='dark'] .gf-item { color: #dddde8; }
 
-    @media (max-width: 900px) { .gf-panel { display: none; } }
+    @media (max-width: 900px) { #gf-mascot, .gf-panel { display: none; } }
     @media (prefers-reduced-motion: reduce) {
-        .gf-panel { transition: none; }
+        .gf-bob, .gf-lid { animation: none; }
+        #gf-3d, .gf-pupil, .gf-panel { transition: none; }
     }
 </style>
 
 <script is:inline>
     (function () {
-        if (window.__gfWaifuInit) return;
-        window.__gfWaifuInit = true;
+        if (window.__gfMascotInit) return;
+        window.__gfMascotInit = true;
 
-        /* 手机端不加载看板娘 */
+        /* 手机端不加载 */
         var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
         if (!finePointer || window.innerWidth < 900) return;
 
-        var BASE = "https://fastly.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/";
+        var mascot = document.getElementById("gf-mascot");
+        var stage = document.getElementById("gf-3d");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* 加载看板娘样式与主逻辑 */
-        var link = document.createElement("link");
-        link.rel = "stylesheet"; link.href = BASE + "waifu.css";
-        document.head.appendChild(link);
-
-        var js = document.createElement("script");
-        js.type = "module"; /* waifu-tips.js 是 ES Module，必须用 module 方式加载 */
-        js.src = BASE + "waifu-tips.js";
-        js.onload = function () {
-            if (typeof window.initWidget !== "function") return;
-            try {
-                window.initWidget({
-                    waifuPath: BASE + "waifu-tips.json",
-                    cdnPath: "https://fastly.jsdelivr.net/gh/fghrsh/live2d_api@1.0.1/",
-                    cubism2Path: BASE + "live2d.min.js",
-                    cubism5Path: "https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js",
-                    tools: ["switch-model", "photo", "quit"],
-                    drag: false,
-                    logLevel: "warn"
+        /* 眼睛跟随 + 3D 转向 */
+        if (!reduceMotion) {
+            stage.classList.add("gf-bob");
+            var pupils = mascot.querySelectorAll(".gf-pupil");
+            document.addEventListener("mousemove", function (e) {
+                var r = mascot.getBoundingClientRect();
+                var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth / 2)));
+                var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight / 2)));
+                stage.style.transform = "rotateY(" + (nx * 16).toFixed(2) + "deg) rotateX(" + (-ny * 9).toFixed(2) + "deg)";
+                var px = (nx * 22).toFixed(1), py = (ny * 20).toFixed(1);
+                pupils.forEach(function (p) {
+                    p.style.transform = "translate(calc(-50% + " + px + "%), calc(-50% + " + py + "%))";
                 });
-            } catch (e) {}
-        };
-        document.head.appendChild(js);
+            });
 
-        /* 点击小人开合名片；点空白处收起 */
+            /* 每隔几秒眨一次眼 */
+            setInterval(function () {
+                mascot.classList.add("gf-blinking");
+                setTimeout(function () { mascot.classList.remove("gf-blinking"); }, 260);
+            }, 4200);
+        }
+
+        /* 点击小仓鼠开合名片；点空白处收起 */
         var panel = document.getElementById("gf-panel");
+        mascot.addEventListener("click", function (e) {
+            e.stopPropagation();
+            panel.classList.toggle("gf-open");
+        });
         document.addEventListener("click", function (e) {
-            var onChar = e.target.closest && e.target.closest("#live2d");
-            var inPanel = e.target.closest && e.target.closest("#gf-panel");
-            if (onChar) {
-                e.preventDefault();
-                panel.classList.toggle("gf-open");
-            } else if (!inPanel && panel.classList.contains("gf-open")) {
+            if (panel.classList.contains("gf-open") && !mascot.contains(e.target) && !panel.contains(e.target)) {
                 panel.classList.remove("gf-open");
             }
         });
