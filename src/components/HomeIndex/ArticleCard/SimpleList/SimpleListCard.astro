@@ -18,7 +18,7 @@ const {post} = Astro.props;
             />
         </div>
         <h2 class="card-title tracking-wider font-serif line-clamp-2 sm:line-clamp-1 text-lg sm:text-2xl">
-            {post.data.pinned && <span class="inline-flex items-center justify-center align-baseline shrink-0 px-1 border-2 border-red-600 text-red-600 dark:border-red-500 dark:text-red-400 rounded-sm font-serif font-bold text-[1em] leading-none tracking-widest mr-2">置顶</span>}
+            {post.data.pinned && <span class="inline-flex items-center justify-center align-baseline shrink-0 px-1 border-2 border-red-600 text-red-600 dark:border-red-500 dark:text-red-400 rounded-sm font-serif font-bold text-[0.85em] leading-none tracking-widest mr-2">置顶</span>}
             {post.data.title}
         </h2>
         <p class="leading-6 tracking-wider min-h-12 line-clamp-2">{post.data.description || get_article_summary(post.body)}</p>
