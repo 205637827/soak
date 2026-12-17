@@ -72,6 +72,12 @@ export const navbarConfig: NavbarConfig = {
       url: "/news"
     },
     {
+      name: "农场挂机",
+      label: "农场挂机",
+      slug: "farm",
+      url: "https://nc.lodu.cc"
+    },
+    {
       name: "关于",
       label: "关于",
       slug: "about",
